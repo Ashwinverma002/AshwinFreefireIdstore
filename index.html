@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashwin Store | Premium Free Fire IDs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ================= MAIN STORE CSS ================= */
+        :root {
+            --bg-main: #0f172a; --bg-card: #1e293b; --primary: #3b82f6;
+            --primary-hover: #2563eb; --success: #10b981; --danger: #ef4444;
+            --text-main: #f8fafc; --text-muted: #94a3b8; --border: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        .hidden { display: none !important; }
+
+        /* Navbar */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 5%; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+        .logo { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .logo i { color: var(--primary); } .logo span { color: var(--primary); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 15px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--text-main); }
+        .badge-verified { background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: 700; border: 1px solid rgba(16, 185, 129, 0.2); display: flex; align-items: center; gap: 6px; }
+
+        /* Hero */
+        .hero { text-align: center; padding: 80px 20px 60px; background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%); }
+        .hero h1 { font-size: 48px; font-weight: 800; margin-bottom: 15px; line-height: 1.15; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { color: var(--text-muted); font-size: 18px; max-width: 600px; margin: 0 auto 30px; }
+        .btn-primary { background: var(--primary); color: #fff; padding: 14px 32px; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; border: none; cursor: pointer; transition: 0.3s; display: inline-block; }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+        /* Sections */
+        .section-header { text-align: center; margin: 60px 0 30px; }
+        .section-header h2 { font-size: 32px; font-weight: 800; }
+        .section-header p { color: var(--text-muted); font-size: 16px; margin-top: 8px; }
+
+        /* Store Grid */
+        .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; padding: 0 5%; max-width: 1400px; margin: 0 auto 60px; }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: 0.3s; cursor: pointer; }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 15px 30px rgba(0,0,0,0.4); }
+        .card-img-wrapper img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 20px; }
+        .card-title { font-size: 18px; font-weight: 700; margin-bottom: 5px; }
+        .card-id { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; }
+        .card-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid var(--border); }
+        .price-value { font-size: 22px; font-weight: 800; color: var(--success); }
+        .view-btn { background: rgba(59, 130, 246, 0.1); color: var(--primary); border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+
+        /* Proofs */
+        .proofs-container { display: flex; overflow-x: auto; gap: 15px; padding: 0 5% 40px; max-width: 1400px; margin: 0 auto; }
+        .proofs-container::-webkit-scrollbar { height: 8px; }
+        .proofs-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        .proof-img { height: 300px; border-radius: 12px; border: 2px solid var(--border); transition: 0.3s; object-fit: cover; }
+        .proof-img:hover { border-color: var(--success); transform: scale(1.02); }
+
+        /* Modals */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 1000; display: none; justify-content: center; align-items: center; padding: 20px; }
+        .modal-container { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; width: 100%; position: relative; max-height: 90vh; overflow-y: auto; animation: zoomIn 0.3s; }
+        @keyframes zoomIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-close { position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.5); border: none; color: #fff; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; z-index: 10; }
+        
+        /* Details Modal */
+        #detailsModal .modal-container { max-width: 900px; display: flex; flex-wrap: wrap; }
+        .details-left { flex: 1; min-width: 300px; background: #000; }
+        .details-left img { width: 100%; height: 100%; min-height: 400px; object-fit: cover; border-radius: 20px 0 0 20px; }
+        .details-right { flex: 1; min-width: 300px; padding: 40px; }
+        .details-title { font-size: 26px; font-weight: 800; margin-bottom: 5px; }
+        .details-price { font-size: 32px; font-weight: 800; color: var(--success); margin: 20px 0; }
+        .features-list { list-style: none; margin-bottom: 25px; }
+        .features-list li { margin-bottom: 10px; color: var(--text-muted); display: flex; gap: 10px; }
+        .features-list li i { color: var(--success); margin-top: 5px; }
+        .buy-now-btn { width: 100%; padding: 16px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-weight: 800; font-size: 16px; cursor: pointer; transition: 0.3s; }
+        
+        /* Checkout Modal */
+        #checkoutModal .modal-container { max-width: 450px; padding: 30px; text-align: center; }
+        .timer-box { background: rgba(239, 68, 68, 0.1); color: var(--danger); padding: 10px; border-radius: 8px; font-weight: 800; font-size: 20px; margin-bottom: 20px; font-family: monospace; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .qr-wrapper { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; margin-bottom: 20px; }
+        .qr-wrapper img { width: 180px; height: 180px; display: block; }
+        .form-group { text-align: left; margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 5px; }
+        .form-group input { width: 100%; padding: 14px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: #fff; outline: none; font-size: 15px; }
+        .verify-btn { width: 100%; padding: 15px; background: var(--success); color: #fff; border: none; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        
+        .failed-state { display: none; flex-direction: column; align-items: center; padding: 20px 0; }
+        .failed-state i { font-size: 60px; color: var(--danger); margin-bottom: 15px; }
+        .failed-state h3 { color: var(--danger); font-size: 22px; margin-bottom: 10px; }
+        .retry-btn { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 20px; }
+
+        footer { text-align: center; padding: 40px; border-top: 1px solid var(--border); }
+        .social-icon { color: #fff; font-size: 24px; margin: 0 10px; text-decoration: none; }
+
+        /* ================= ADMIN PANEL CSS (GLASSMORPHIC) ================= */
+        #adminPanel { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; overflow-y: auto; background: #0f172a; background-image: radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.3) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(239, 68, 68, 0.2) 0%, transparent 40%); display: flex; justify-content: center; padding: 40px 20px; }
+        .glass-container { width: 100%; max-width: 800px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 40px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); height: fit-content; }
+        .glass-container h1 { text-align: center; font-size: 32px; margin-bottom: 10px; background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-container p.subtitle { text-align: center; color: #94a3b8; font-size: 14px; margin-bottom: 30px; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 25px; background: rgba(0,0,0,0.2); padding: 5px; border-radius: 12px; }
+        .tab-btn { flex: 1; padding: 12px; background: transparent; border: none; color: #94a3b8; font-weight: 600; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .tab-btn.active { background: rgba(255,255,255,0.1); color: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .form-section { display: none; }
+        .form-section.active { display: block; animation: fadeIn 0.4s ease; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 8px; font-weight: 600; }
+        .input-group input, .input-group textarea { width: 100%; padding: 14px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: #fff; font-size: 15px; outline: none; transition: 0.3s; }
+        .input-group input[type="file"] { padding: 10px; }
+        .input-group input[type="file"]::file-selector-button { background: #3b82f6; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; margin-right: 15px; font-weight: 600; }
+        .btn-admin { width: 100%; padding: 16px; border: none; border-radius: 12px; font-weight: 800; font-size: 16px; cursor: pointer; transition: 0.3s; background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
+        .btn-admin:hover { transform: translateY(-2px); box-shadow: 0 15px 25px rgba(59, 130, 246, 0.5); }
+        .exit-admin { position: absolute; top: 20px; right: 20px; background: rgba(255,0,0,0.2); color: #ff4d4d; border: 1px solid #ff4d4d; padding: 8px 15px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- ================= MAIN WEBSITE ================= -->
+    <div id="storeView">
+        <nav>
+            <div class="logo"><i class="fa-solid fa-shield-halved"></i> Ashwin <span>Store</span></div>
+            <div class="nav-links">
+                <a href="#store">Store</a>
+                <a href="#proofs">Proofs</a>
+            </div>
+            <div class="badge-verified"><i class="fa-solid fa-circle-check"></i> Verified Store</div>
+        </nav>
+
+        <header class="hero">
+            <h1>Buy Premium <span>Free Fire Accounts</span></h1>
+            <p>100% safe transaction with instant delivery. Buy directly from a trusted seller.</p>
+            <a href="#store" class="btn-primary">Explore IDs</a>
+        </header>
+
+        <div class="section-header" id="store">
+            <h2>Available Accounts</h2>
+            <p>Click on any ID to view details and purchase</p>
+        </div>
+        <div class="store-grid" id="storeGrid"></div>
+
+        <div class="section-header" id="proofs">
+            <h2>Payment & Deal Proofs</h2>
+            <p>100% Genuine screenshots of successful deals</p>
+        </div>
+        <div class="proofs-container" id="proofsContainer"></div>
+
+        <footer>
+            <a href="https://instagram.com/ur.fav_Ashwin" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://t.me/Ashwinvermaaa" target="_blank" class="social-icon"><i class="fa-brands fa-telegram"></i></a>
+            <p style="color: var(--text-muted); font-size: 13px; margin-top: 15px;">&copy; 2024 Ashwin Store. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <!-- ================= MODALS (Details & Checkout) ================= -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeDetails()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="details-left"><img id="dImg" src="" alt="ID"></div>
+            <div class="details-right">
+                <h2 class="details-title" id="dTitle">Title</h2>
+                <div style="color: var(--text-muted); font-size: 14px;">ID: <span id="dIdName"></span></div>
+                <div class="details-price" id="dPrice">₹0</div>
+                <ul class="features-list" id="dFeatures"></ul>
+                <button class="buy-now-btn" onclick="proceedToCheckout()">Proceed to Buy</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeCheckout()"><i class="fa-solid fa-xmark"></i></button>
+            <div id="paymentView">
+                <h2 style="font-size: 22px; margin-bottom: 5px;">Secure Checkout</h2>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Pay exact amount to get ID instantly</p>
+                <div class="timer-box" id="timerDisplay">02:00</div>
+                <p style="font-size: 14px; margin-bottom: 10px;">Amount: <b id="qrAmount" style="color: var(--success); font-size: 18px;">₹0</b></p>
+                <div class="qr-wrapper">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=ashwinvermaa@fam&pn=Ashwin" alt="QR">
+                </div>
+                <div class="form-group">
+                    <label>Enter 12-Digit UTR / Txn ID</label>
+                    <input type="text" id="utrInput" placeholder="e.g. 302456789012">
+                </div>
+                <button class="verify-btn" onclick="submitPayment()">Verify & Get ID</button>
+            </div>
+            <div class="failed-state" id="failedView">
+                <i class="fa-solid fa-circle-xmark"></i>
+                <h3>Payment Failed</h3>
+                <p style="color: var(--text-muted); font-size: 14px;">Session timed out. Please try again.</p>
+                <button class="retry-btn" onclick="resetCheckout()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN PANEL (HIDDEN) ================= -->
+    <div id="adminPanel" class="hidden">
+        <a href="#" class="exit-admin">Exit Admin Mode</a>
+        <div class="glass-container">
+            <h1>Admin Dashboard</h1>
+            <p class="subtitle">Manage IDs and Proofs. Data is saved in your browser.</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('idTab')">Add New ID</button>
+                <button class="tab-btn" onclick="switchTab('proofTab')">Add Proof</button>
+            </div>
+
+            <div class="form-section active" id="idTab">
+                <div class="input-group">
+                    <label>Account Title (e.g., Level 77 | Heroic)</label>
+                    <input type="text" id="adminIdTitle" placeholder="Enter title">
+                </div>
+                <div class="input-group">
+                    <label>In-Game ID Name (e.g., NIYAZ_LIVE)</label>
+                    <input type="text" id="adminIdName" placeholder="Enter ID name">
+                </div>
+                <div class="input-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="adminIdPrice" placeholder="e.g., 7500">
+                </div>
+                <div class="input-group">
+                    <label>Features (Comma separated)</label>
+                    <textarea id="adminIdFeatures" rows="2" placeholder="Heroic Emblem, 31k Likes"></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Upload Account Image (From Gallery)</label>
+                    <input type="file" id="adminIdImage" accept="image/*">
+                </div>
+                <button class="btn-admin" onclick="adminAddId()">+ Add ID</button>
+            </div>
+
+            <div class="form-section" id="proofTab">
+                <div class="input-group">
+                    <label>Upload Payment/Chat Proof (From Gallery)</label>
+                    <input type="file" id="adminProofImage" accept="image/*">
+                </div>
+                <button class="btn-admin" onclick="adminAddProof()">+ Add Proof</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // --- ROUTING LOGIC (Admin Panel Toggle) ---
+        function checkHash() {
+            if (window.location.hash === '#admin') {
+                document.getElementById('adminPanel').classList.remove('hidden');
+                document.getElementById('storeView').style.display = 'none';
+            } else {
+                document.getElementById('adminPanel').classList.add('hidden');
+                document.getElementById('storeView').style.display = 'block';
+            }
+        }
+        window.addEventListener('hashchange', checkHash);
+        checkHash(); // Run on load
+
+        // --- DATA STORAGE (Local Storage) ---
+        // Default dummy data (Agar khali ho toh dikhne ke liye)
+        let storeData = JSON.parse(localStorage.getItem('ashwinData')) || {
+            ids: [
+                { id: "d1", title: "Level 77 | Heroic", idName: "DEMO_ID", price: 7500, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=600&auto=format&fit=crop", features: ["Heroic Emblem", "31k Likes", "Full Access"] }
+            ],
+            proofs: []
+        };
+
+        // --- RENDER FUNCTIONS ---
+        function renderStore() {
+            const grid = document.getElementById('storeGrid');
+            grid.innerHTML = '';
+            if(storeData.ids.length === 0) {
+                grid.innerHTML = '<p style="text-align:center; width:100%; color:gray;">No IDs available. Add some from Admin Panel.</p>';
+            } else {
+                storeData.ids.forEach(item => {
+                    grid.innerHTML += `
+                        <div class="card" onclick="openDetails('${item.id}')">
+                            <div class="card-img-wrapper"><img src="${item.image}" alt=""></div>
+                            <div class="card-content">
+                                <div class="card-title">${item.title}</div>
+                                <div class="card-id">ID: ${item.idName}</div>
+                                <div class="card-bottom">
+                                    <div class="price-value">₹${item.price}</div>
+                                    <button class="view-btn">View</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            const proofs = document.getElementById('proofsContainer');
+            proofs.innerHTML = '';
+            if(storeData.proofs.length === 0) {
+                proofs.innerHTML = '<p style="color:gray; padding:0 10px;">No proofs uploaded yet.</p>';
+            } else {
+                storeData.proofs.forEach(img => {
+                    proofs.innerHTML += `<img src="${img}" class="proof-img" alt="Proof">`;
+                });
+            }
+        }
+        renderStore(); // Initial render
+
+        // --- ADMIN PANEL LOGIC ---
+        let currentBase64 = "";
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.form-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Image Preview helper
+        function handleFileSelect(inputId, callback) {
+            const input = document.getElementById(inputId);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentBase64 = e.target.result;
+                    callback();
+                }
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                alert("Please select an image first!");
+            }
+        }
+
+        function adminAddId() {
+            const title = document.getElementById('adminIdTitle').value;
+            const idName = document.getElementById('adminIdName').value;
+            const price = document.getElementById('adminIdPrice').value;
+            const featuresStr = document.getElementById('adminIdFeatures').value;
+            const fileInput = document.getElementById('adminIdImage');
+
+            if(!title || !idName || !price || fileInput.files.length === 0) {
+                alert("Saari fields bharein aur ek image select karein!");
+                return;
+            }
+
+            handleFileSelect('adminIdImage', () => {
+                const features = featuresStr.split(',').map(f => f.trim()).filter(f => f !== "");
+                const newId = { id: "id_" + Date.now(), title, idName, price: parseInt(price), features, image: currentBase64 };
+                storeData.ids.push(newId);
+                saveAndRefresh();
+                alert("ID Added Successfully! Website par check karein.");
+                clearAdminForm(['adminIdTitle', 'adminIdName', 'adminIdPrice', 'adminIdFeatures', 'adminIdImage']);
+            });
+        }
+
+        function adminAddProof() {
+            const fileInput = document.getElementById('adminProofImage');
+            if(fileInput.files.length === 0) { alert("Pehle image select karein!"); return; }
+
+            handleFileSelect('adminProofImage', () => {
+                storeData.proofs.push(currentBase64);
+                saveAndRefresh();
+                alert("Proof Added Successfully!");
+                clearAdminForm(['adminProofImage']);
+            });
+        }
+
+        function saveAndRefresh() {
+            localStorage.setItem('ashwinData', JSON.stringify(storeData));
+            renderStore(); // Update store immediately
+        }
+
+        function clearAdminForm(ids) {
+            ids.forEach(id => document.getElementById(id).value = '');
+            currentBase64 = "";
+        }
+
+        // --- STORE CHECKOUT LOGIC ---
+        let currentItem = null;
+        let timerInterval;
+        let timeLeft = 120;
+
+        function openDetails(id) {
+            currentItem = storeData.ids.find(i => i.id === id);
+            if(!currentItem) return;
+
+            document.getElementById('dImg').src = currentItem.image;
+            document.getElementById('dTitle').innerText = currentItem.title;
+            document.getElementById('dIdName').innerText = currentItem.idName;
+            document.getElementById('dPrice').innerText = `₹${currentItem.price}`;
+            
+            const fList = document.getElementById('dFeatures');
+            fList.innerHTML = '';
+            currentItem.features.forEach(f => {
+                fList.innerHTML += `<li><i class="fa-solid fa-check-circle"></i> ${f}</li>`;
+            });
+
+            document.getElementById('detailsModal').style.display = 'flex';
+        }
+
+        function closeDetails() { document.getElementById('detailsModal').style.display = 'none'; }
+
+        function proceedToCheckout() {
+            closeDetails();
+            document.getElementById('qrAmount').innerText = `₹${currentItem.price}`;
+            document.getElementById('checkoutModal').style.display = 'flex';
+            document.getElementById('paymentView').style.display = 'block';
+            document.getElementById('failedView').style.display = 'none';
+            startTimer();
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').style.display = 'none';
+            clearInterval(timerInterval);
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 120;
+            updateTimerUI();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerUI();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('paymentView').style.display = 'none';
+                    document.getElementById('failedView').style.display = 'flex';
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            let m = Math.floor(timeLeft / 60);
+            let s = timeLeft % 60;
+            document.getElementById('timerDisplay').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function resetCheckout() {
+            document.getElementById('utrInput').value = '';
+            document.getElementById('paymentView').style.display = 'block';
+            document.getElementById('failedView').style.display = 'none';
+            startTimer();
+        }
+
+        function submitPayment() {
+            let utr = document.getElementById('utrInput').value;
+            if (utr.length < 10) { alert("Please enter a valid 12-digit UTR."); return; }
+
+            let btn = document.querySelector('.verify-btn');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+            
+            setTimeout(() => {
+                let msg = `*NEW ORDER*%0A%0A*ID:* ${currentItem.idName}%0A*Amount:* ₹${currentItem.price}%0A*UTR:* ${utr}%0A%0A_Please verify and send details._`;
+                window.open(`https://t.me/Ashwinvermaaa?text=${msg}`, '_blank');
+                btn.innerHTML = 'Verify & Get ID';
+                closeCheckout();
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
