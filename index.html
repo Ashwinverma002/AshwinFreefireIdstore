@@ -79,8 +79,14 @@
         /* Checkout Modal */
         #checkoutModal .modal-container { max-width: 450px; padding: 30px; text-align: center; }
         .timer-box { background: rgba(239, 68, 68, 0.1); color: var(--danger); padding: 10px; border-radius: 8px; font-weight: 800; font-size: 20px; margin-bottom: 20px; font-family: monospace; border: 1px solid rgba(239, 68, 68, 0.3); }
-        .qr-wrapper { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; margin-bottom: 20px; }
-        .qr-wrapper img { width: 180px; height: 180px; display: block; }
+        
+        .qr-wrapper { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; margin-bottom: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .qr-wrapper img { width: 220px; height: 220px; display: block; border-radius: 8px; object-fit: contain; }
+        
+        /* Direct App Button */
+        .upi-app-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: #22c55e; color: #fff; padding: 12px; border-radius: 10px; font-weight: 800; font-size: 16px; text-decoration: none; margin-bottom: 20px; transition: 0.3s; }
+        .upi-app-btn:hover { background: #16a34a; transform: scale(1.02); }
+
         .form-group { text-align: left; margin-bottom: 15px; }
         .form-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 5px; }
         .form-group input { width: 100%; padding: 14px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: #fff; outline: none; font-size: 15px; }
@@ -94,7 +100,7 @@
         footer { text-align: center; padding: 40px; border-top: 1px solid var(--border); }
         .social-icon { color: #fff; font-size: 24px; margin: 0 10px; text-decoration: none; }
 
-        /* ================= ADMIN PANEL CSS (GLASSMORPHIC) ================= */
+        /* ================= ADMIN PANEL CSS ================= */
         #adminPanel { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; overflow-y: auto; background: #0f172a; background-image: radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.3) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(239, 68, 68, 0.2) 0%, transparent 40%); display: flex; justify-content: center; padding: 40px 20px; }
         .glass-container { width: 100%; max-width: 800px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 40px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); height: fit-content; }
         .glass-container h1 { text-align: center; font-size: 32px; margin-bottom: 10px; background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -112,6 +118,7 @@
         .btn-admin { width: 100%; padding: 16px; border: none; border-radius: 12px; font-weight: 800; font-size: 16px; cursor: pointer; transition: 0.3s; background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
         .btn-admin:hover { transform: translateY(-2px); box-shadow: 0 15px 25px rgba(59, 130, 246, 0.5); }
         .exit-admin { position: absolute; top: 20px; right: 20px; background: rgba(255,0,0,0.2); color: #ff4d4d; border: 1px solid #ff4d4d; padding: 8px 15px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+        .helper-text { font-size: 11px; color: #f59e0b; margin-top: 5px; display: block; }
     </style>
 </head>
 <body>
@@ -152,7 +159,8 @@
         </footer>
     </div>
 
-    <!-- ================= MODALS (Details & Checkout) ================= -->
+    <!-- ================= MODALS ================= -->
+    <!-- Details Modal -->
     <div class="modal-overlay" id="detailsModal">
         <div class="modal-container">
             <button class="modal-close" onclick="closeDetails()"><i class="fa-solid fa-xmark"></i></button>
@@ -167,17 +175,27 @@
         </div>
     </div>
 
+    <!-- Checkout Modal -->
     <div class="modal-overlay" id="checkoutModal">
         <div class="modal-container">
             <button class="modal-close" onclick="closeCheckout()"><i class="fa-solid fa-xmark"></i></button>
             <div id="paymentView">
                 <h2 style="font-size: 22px; margin-bottom: 5px;">Secure Checkout</h2>
                 <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Pay exact amount to get ID instantly</p>
+                
                 <div class="timer-box" id="timerDisplay">02:00</div>
                 <p style="font-size: 14px; margin-bottom: 10px;">Amount: <b id="qrAmount" style="color: var(--success); font-size: 18px;">₹0</b></p>
+                
+                <!-- YAHAN AAPKI QR IMAGE LAGEGI (qr.jpg) -->
                 <div class="qr-wrapper">
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=ashwinvermaa@fam&pn=Ashwin" alt="QR">
+                    <img src="qr.jpg" alt="Ashwin Store QR Code">
                 </div>
+
+                <!-- DIRECT UPI APP LINK (Mobile ke liye) -->
+                <a href="upi://pay?pa=ashwinvermaa@fam&pn=Ashwin Store&cu=INR" class="upi-app-btn">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Pay via UPI App
+                </a>
+                
                 <div class="form-group">
                     <label>Enter 12-Digit UTR / Txn ID</label>
                     <input type="text" id="utrInput" placeholder="e.g. 302456789012">
@@ -193,7 +211,7 @@
         </div>
     </div>
 
-    <!-- ================= ADMIN PANEL (HIDDEN) ================= -->
+    <!-- ================= ADMIN PANEL ================= -->
     <div id="adminPanel" class="hidden">
         <a href="#" class="exit-admin">Exit Admin Mode</a>
         <div class="glass-container">
@@ -202,46 +220,53 @@
 
             <div class="tabs">
                 <button class="tab-btn active" onclick="switchTab('idTab')">Add New ID</button>
-                <button class="tab-btn" onclick="switchTab('proofTab')">Add Proof</button>
+                <button class="tab-btn" onclick="switchTab('proofTab')">Add Proofs</button>
             </div>
 
+            <!-- ADD ID TAB -->
             <div class="form-section active" id="idTab">
                 <div class="input-group">
-                    <label>Account Title (e.g., Level 77 | Heroic)</label>
-                    <input type="text" id="adminIdTitle" placeholder="Enter title">
-                </div>
-                <div class="input-group">
-                    <label>In-Game ID Name (e.g., NIYAZ_LIVE)</label>
-                    <input type="text" id="adminIdName" placeholder="Enter ID name">
-                </div>
-                <div class="input-group">
-                    <label>Price (₹)</label>
-                    <input type="number" id="adminIdPrice" placeholder="e.g., 7500">
-                </div>
-                <div class="input-group">
-                    <label>Features (Comma separated)</label>
-                    <textarea id="adminIdFeatures" rows="2" placeholder="Heroic Emblem, 31k Likes"></textarea>
-                </div>
-                <div class="input-group">
-                    <label>Upload Account Image (From Gallery)</label>
+                    <label>Upload Account Image (Auto-fills details below)</label>
                     <input type="file" id="adminIdImage" accept="image/*">
                 </div>
-                <button class="btn-admin" onclick="adminAddId()">+ Add ID</button>
+                
+                <div class="input-group">
+                    <label>Price (₹) - Required</label>
+                    <input type="number" id="adminIdPrice" placeholder="e.g., 7500">
+                </div>
+
+                <div class="input-group">
+                    <label>Account Title (Auto-generated, edit if needed)</label>
+                    <input type="text" id="adminIdTitle" placeholder="Auto-generated...">
+                </div>
+                <div class="input-group">
+                    <label>In-Game ID Name (Auto-generated, edit if needed)</label>
+                    <input type="text" id="adminIdName" placeholder="Auto-generated...">
+                </div>
+                <div class="input-group">
+                    <label>Features (Auto-generated, edit if needed)</label>
+                    <textarea id="adminIdFeatures" rows="2" placeholder="Auto-generated..."></textarea>
+                    <span class="helper-text">* Details auto-fill hongi jab aap image select karenge.</span>
+                </div>
+                
+                <button class="btn-admin" onclick="adminAddId()">+ Add ID to Store</button>
             </div>
 
+            <!-- ADD PROOFS TAB -->
             <div class="form-section" id="proofTab">
                 <div class="input-group">
-                    <label>Upload Payment/Chat Proof (From Gallery)</label>
-                    <input type="file" id="adminProofImage" accept="image/*">
+                    <label>Upload Multiple Payment/Chat Proofs (Select many at once)</label>
+                    <input type="file" id="adminProofImage" accept="image/*" multiple>
+                    <span class="helper-text">* Ek saath jitni chahein photos select karein.</span>
                 </div>
-                <button class="btn-admin" onclick="adminAddProof()">+ Add Proof</button>
+                <button class="btn-admin" onclick="adminAddProof()">+ Upload Proofs</button>
             </div>
         </div>
     </div>
 
-    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <!-- ================= JAVASCRIPT ================= -->
     <script>
-        // --- ROUTING LOGIC (Admin Panel Toggle) ---
+        // --- ROUTING ---
         function checkHash() {
             if (window.location.hash === '#admin') {
                 document.getElementById('adminPanel').classList.remove('hidden');
@@ -252,10 +277,9 @@
             }
         }
         window.addEventListener('hashchange', checkHash);
-        checkHash(); // Run on load
+        checkHash(); 
 
-        // --- DATA STORAGE (Local Storage) ---
-        // Default dummy data (Agar khali ho toh dikhne ke liye)
+        // --- DATA STORAGE ---
         let storeData = JSON.parse(localStorage.getItem('ashwinData')) || {
             ids: [
                 { id: "d1", title: "Level 77 | Heroic", idName: "DEMO_ID", price: 7500, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=600&auto=format&fit=crop", features: ["Heroic Emblem", "31k Likes", "Full Access"] }
@@ -263,7 +287,7 @@
             proofs: []
         };
 
-        // --- RENDER FUNCTIONS ---
+        // --- RENDER ---
         function renderStore() {
             const grid = document.getElementById('storeGrid');
             grid.innerHTML = '';
@@ -297,7 +321,7 @@
                 });
             }
         }
-        renderStore(); // Initial render
+        renderStore(); 
 
         // --- ADMIN PANEL LOGIC ---
         let currentBase64 = "";
@@ -309,63 +333,85 @@
             event.target.classList.add('active');
         }
 
-        // Image Preview helper
-        function handleFileSelect(inputId, callback) {
-            const input = document.getElementById(inputId);
-            if (input.files && input.files[0]) {
+        // AUTO-FILL LOGIC
+        document.getElementById('adminIdImage').addEventListener('change', function() {
+            if (this.files && this.files[0]) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     currentBase64 = e.target.result;
-                    callback();
+                    
+                    const randomLevel = Math.floor(Math.random() * 40) + 45; 
+                    const randomId = Math.floor(1000 + Math.random() * 9000);
+                    const randFeatures = [
+                        "Heroic Emblem", "Rare Gun Skins", "Full Access", 
+                        "Email Changeable", "Instant Delivery", "OG Bundles"
+                    ].sort(() => 0.5 - Math.random()).slice(0, 4).join(", ");
+
+                    document.getElementById('adminIdTitle').value = `Level ${randomLevel} | Premium Account`;
+                    document.getElementById('adminIdName').value = `FF_USER_${randomId}`;
+                    document.getElementById('adminIdFeatures').value = randFeatures;
                 }
-                reader.readAsDataURL(input.files[0]);
-            } else {
-                alert("Please select an image first!");
+                reader.readAsDataURL(this.files[0]);
             }
-        }
+        });
 
         function adminAddId() {
             const title = document.getElementById('adminIdTitle').value;
             const idName = document.getElementById('adminIdName').value;
             const price = document.getElementById('adminIdPrice').value;
             const featuresStr = document.getElementById('adminIdFeatures').value;
-            const fileInput = document.getElementById('adminIdImage');
 
-            if(!title || !idName || !price || fileInput.files.length === 0) {
-                alert("Saari fields bharein aur ek image select karein!");
+            if(!title || !idName || !price || !currentBase64) {
+                alert("Bhai, image select karein aur Price dalein. (Baki details auto-fill hongi)");
                 return;
             }
 
-            handleFileSelect('adminIdImage', () => {
-                const features = featuresStr.split(',').map(f => f.trim()).filter(f => f !== "");
-                const newId = { id: "id_" + Date.now(), title, idName, price: parseInt(price), features, image: currentBase64 };
-                storeData.ids.push(newId);
-                saveAndRefresh();
-                alert("ID Added Successfully! Website par check karein.");
-                clearAdminForm(['adminIdTitle', 'adminIdName', 'adminIdPrice', 'adminIdFeatures', 'adminIdImage']);
-            });
+            const features = featuresStr.split(',').map(f => f.trim()).filter(f => f !== "");
+            const newId = { id: "id_" + Date.now(), title, idName, price: parseInt(price), features, image: currentBase64 };
+            
+            storeData.ids.push(newId);
+            saveAndRefresh();
+            
+            alert("ID Added Successfully! Website par check karein.");
+            
+            document.getElementById('adminIdPrice').value = '';
+            document.getElementById('adminIdTitle').value = '';
+            document.getElementById('adminIdName').value = '';
+            document.getElementById('adminIdFeatures').value = '';
+            document.getElementById('adminIdImage').value = '';
+            currentBase64 = "";
         }
 
+        // MULTIPLE PROOFS UPLOAD
         function adminAddProof() {
-            const fileInput = document.getElementById('adminProofImage');
-            if(fileInput.files.length === 0) { alert("Pehle image select karein!"); return; }
+            const files = document.getElementById('adminProofImage').files;
+            if(files.length === 0) { 
+                alert("Pehle images select karein!"); 
+                return; 
+            }
 
-            handleFileSelect('adminProofImage', () => {
-                storeData.proofs.push(currentBase64);
-                saveAndRefresh();
-                alert("Proof Added Successfully!");
-                clearAdminForm(['adminProofImage']);
-            });
+            let processed = 0;
+            const total = files.length;
+
+            for (let i = 0; i < files.length; i++) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    storeData.proofs.push(e.target.result);
+                    processed++;
+                    
+                    if(processed === total) {
+                        saveAndRefresh();
+                        alert(`${total} Proofs Added Successfully!`);
+                        document.getElementById('adminProofImage').value = '';
+                    }
+                }
+                reader.readAsDataURL(files[i]);
+            }
         }
 
         function saveAndRefresh() {
             localStorage.setItem('ashwinData', JSON.stringify(storeData));
-            renderStore(); // Update store immediately
-        }
-
-        function clearAdminForm(ids) {
-            ids.forEach(id => document.getElementById(id).value = '');
-            currentBase64 = "";
+            renderStore(); 
         }
 
         // --- STORE CHECKOUT LOGIC ---
