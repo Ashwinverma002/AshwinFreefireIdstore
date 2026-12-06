@@ -105,20 +105,34 @@
         .glass-container { width: 100%; max-width: 800px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 40px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); height: fit-content; }
         .glass-container h1 { text-align: center; font-size: 32px; margin-bottom: 10px; background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .glass-container p.subtitle { text-align: center; color: #94a3b8; font-size: 14px; margin-bottom: 30px; }
-        .tabs { display: flex; gap: 10px; margin-bottom: 25px; background: rgba(0,0,0,0.2); padding: 5px; border-radius: 12px; }
-        .tab-btn { flex: 1; padding: 12px; background: transparent; border: none; color: #94a3b8; font-weight: 600; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        
+        .tabs { display: flex; gap: 10px; margin-bottom: 25px; background: rgba(0,0,0,0.2); padding: 5px; border-radius: 12px; flex-wrap: wrap; }
+        .tab-btn { flex: 1; padding: 12px; background: transparent; border: none; color: #94a3b8; font-weight: 600; border-radius: 8px; cursor: pointer; transition: 0.3s; font-size: 14px;}
         .tab-btn.active { background: rgba(255,255,255,0.1); color: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        
         .form-section { display: none; }
         .form-section.active { display: block; animation: fadeIn 0.4s ease; }
+        
         .input-group { margin-bottom: 20px; }
         .input-group label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 8px; font-weight: 600; }
         .input-group input, .input-group textarea { width: 100%; padding: 14px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: #fff; font-size: 15px; outline: none; transition: 0.3s; }
         .input-group input[type="file"] { padding: 10px; }
         .input-group input[type="file"]::file-selector-button { background: #3b82f6; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; margin-right: 15px; font-weight: 600; }
+        
         .btn-admin { width: 100%; padding: 16px; border: none; border-radius: 12px; font-weight: 800; font-size: 16px; cursor: pointer; transition: 0.3s; background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
         .btn-admin:hover { transform: translateY(-2px); box-shadow: 0 15px 25px rgba(59, 130, 246, 0.5); }
         .exit-admin { position: absolute; top: 20px; right: 20px; background: rgba(255,0,0,0.2); color: #ff4d4d; border: 1px solid #ff4d4d; padding: 8px 15px; border-radius: 8px; text-decoration: none; font-weight: bold; }
         .helper-text { font-size: 11px; color: #f59e0b; margin-top: 5px; display: block; }
+
+        /* Admin List Items */
+        .admin-list { margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+        .admin-item { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.05); }
+        .admin-item-info { display: flex; align-items: center; gap: 15px; }
+        .admin-item-info img { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; }
+        .admin-item-info div h4 { font-size: 15px; color: #fff; margin-bottom: 2px; }
+        .admin-item-info div p { font-size: 12px; color: #10b981; }
+        .btn-delete { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid #ef4444; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-delete:hover { background: #ef4444; color: #fff; }
     </style>
 </head>
 <body>
@@ -186,12 +200,12 @@
                 <div class="timer-box" id="timerDisplay">02:00</div>
                 <p style="font-size: 14px; margin-bottom: 10px;">Amount: <b id="qrAmount" style="color: var(--success); font-size: 18px;">₹0</b></p>
                 
-                <!-- YAHAN AAPKI QR IMAGE LAGEGI (qr.jpg) -->
+                <!-- YAHAN AAPKI QR IMAGE LAGEGI -->
                 <div class="qr-wrapper">
                     <img src="qr.jpg" alt="Ashwin Store QR Code">
                 </div>
 
-                <!-- DIRECT UPI APP LINK (Mobile ke liye) -->
+                <!-- DIRECT UPI APP LINK -->
                 <a href="upi://pay?pa=ashwinvermaa@fam&pn=Ashwin Store&cu=INR" class="upi-app-btn">
                     <i class="fa-solid fa-mobile-screen-button"></i> Pay via UPI App
                 </a>
@@ -216,17 +230,20 @@
         <a href="#" class="exit-admin">Exit Admin Mode</a>
         <div class="glass-container">
             <h1>Admin Dashboard</h1>
-            <p class="subtitle">Manage IDs and Proofs. Data is saved in your browser.</p>
+            <p class="subtitle">Manage Store Data (Saved in Browser)</p>
 
+            <!-- TABS -->
             <div class="tabs">
-                <button class="tab-btn active" onclick="switchTab('idTab')">Add New ID</button>
+                <button class="tab-btn active" onclick="switchTab('idTab')">Add ID</button>
+                <button class="tab-btn" onclick="switchTab('manageIdTab')">Manage IDs</button>
                 <button class="tab-btn" onclick="switchTab('proofTab')">Add Proofs</button>
+                <button class="tab-btn" onclick="switchTab('manageProofTab')">Manage Proofs</button>
             </div>
 
-            <!-- ADD ID TAB -->
+            <!-- 1. ADD ID TAB -->
             <div class="form-section active" id="idTab">
                 <div class="input-group">
-                    <label>Upload Account Image (Auto-fills details below)</label>
+                    <label>Upload Account Image (Auto-fills details)</label>
                     <input type="file" id="adminIdImage" accept="image/*">
                 </div>
                 
@@ -236,30 +253,43 @@
                 </div>
 
                 <div class="input-group">
-                    <label>Account Title (Auto-generated, edit if needed)</label>
+                    <label>Account Title</label>
                     <input type="text" id="adminIdTitle" placeholder="Auto-generated...">
                 </div>
                 <div class="input-group">
-                    <label>In-Game ID Name (Auto-generated, edit if needed)</label>
+                    <label>In-Game ID Name</label>
                     <input type="text" id="adminIdName" placeholder="Auto-generated...">
                 </div>
                 <div class="input-group">
-                    <label>Features (Auto-generated, edit if needed)</label>
+                    <label>Features (Comma separated)</label>
                     <textarea id="adminIdFeatures" rows="2" placeholder="Auto-generated..."></textarea>
-                    <span class="helper-text">* Details auto-fill hongi jab aap image select karenge.</span>
                 </div>
                 
                 <button class="btn-admin" onclick="adminAddId()">+ Add ID to Store</button>
             </div>
 
-            <!-- ADD PROOFS TAB -->
+            <!-- 2. MANAGE IDS TAB -->
+            <div class="form-section" id="manageIdTab">
+                <div class="admin-list" id="manageIdList">
+                    <!-- IDs will load here -->
+                </div>
+                <button class="btn-admin" style="background: var(--danger); margin-top: 20px;" onclick="clearAllData()">Clear All Data (Reset Store)</button>
+            </div>
+
+            <!-- 3. ADD PROOFS TAB -->
             <div class="form-section" id="proofTab">
                 <div class="input-group">
-                    <label>Upload Multiple Payment/Chat Proofs (Select many at once)</label>
+                    <label>Upload Multiple Proofs (Select many at once)</label>
                     <input type="file" id="adminProofImage" accept="image/*" multiple>
-                    <span class="helper-text">* Ek saath jitni chahein photos select karein.</span>
                 </div>
                 <button class="btn-admin" onclick="adminAddProof()">+ Upload Proofs</button>
+            </div>
+
+            <!-- 4. MANAGE PROOFS TAB -->
+            <div class="form-section" id="manageProofTab">
+                <div class="admin-list" id="manageProofList">
+                    <!-- Proofs will load here -->
+                </div>
             </div>
         </div>
     </div>
@@ -271,6 +301,7 @@
             if (window.location.hash === '#admin') {
                 document.getElementById('adminPanel').classList.remove('hidden');
                 document.getElementById('storeView').style.display = 'none';
+                renderAdminLists(); // Update admin lists when opening
             } else {
                 document.getElementById('adminPanel').classList.add('hidden');
                 document.getElementById('storeView').style.display = 'block';
@@ -281,13 +312,11 @@
 
         // --- DATA STORAGE ---
         let storeData = JSON.parse(localStorage.getItem('ashwinData')) || {
-            ids: [
-                { id: "d1", title: "Level 77 | Heroic", idName: "DEMO_ID", price: 7500, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=600&auto=format&fit=crop", features: ["Heroic Emblem", "31k Likes", "Full Access"] }
-            ],
+            ids: [],
             proofs: []
         };
 
-        // --- RENDER ---
+        // --- RENDER MAIN STORE ---
         function renderStore() {
             const grid = document.getElementById('storeGrid');
             grid.innerHTML = '';
@@ -331,15 +360,42 @@
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
             event.target.classList.add('active');
+            if(tabId === 'manageIdTab' || tabId === 'manageProofTab') renderAdminLists();
+        }
+
+        // IMAGE COMPRESSOR (Reduces image size before saving to prevent memory full)
+        function compressImage(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+                    // Max width 600px for ID cards
+                    const MAX_WIDTH = 600;
+                    if (width > MAX_WIDTH) {
+                        height = Math.round((height * MAX_WIDTH) / width);
+                        width = MAX_WIDTH;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    // Compress to JPEG at 60% quality
+                    callback(canvas.toDataURL('image/jpeg', 0.6));
+                }
+                img.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
         }
 
         // AUTO-FILL LOGIC
         document.getElementById('adminIdImage').addEventListener('change', function() {
             if (this.files && this.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    currentBase64 = e.target.result;
-                    
+                compressImage(this.files[0], function(compressedData) {
+                    currentBase64 = compressedData;
+                    // Fake Data Generator
                     const randomLevel = Math.floor(Math.random() * 40) + 45; 
                     const randomId = Math.floor(1000 + Math.random() * 9000);
                     const randFeatures = [
@@ -350,8 +406,7 @@
                     document.getElementById('adminIdTitle').value = `Level ${randomLevel} | Premium Account`;
                     document.getElementById('adminIdName').value = `FF_USER_${randomId}`;
                     document.getElementById('adminIdFeatures').value = randFeatures;
-                }
-                reader.readAsDataURL(this.files[0]);
+                });
             }
         });
 
@@ -362,7 +417,7 @@
             const featuresStr = document.getElementById('adminIdFeatures').value;
 
             if(!title || !idName || !price || !currentBase64) {
-                alert("Bhai, image select karein aur Price dalein. (Baki details auto-fill hongi)");
+                alert("Bhai, image select karein aur Price dalein!");
                 return;
             }
 
@@ -372,8 +427,9 @@
             storeData.ids.push(newId);
             saveAndRefresh();
             
-            alert("ID Added Successfully! Website par check karein.");
+            alert("ID Added Successfully! 'Manage IDs' tab me dekhein.");
             
+            // Clear Form
             document.getElementById('adminIdPrice').value = '';
             document.getElementById('adminIdTitle').value = '';
             document.getElementById('adminIdName').value = '';
@@ -382,7 +438,7 @@
             currentBase64 = "";
         }
 
-        // MULTIPLE PROOFS UPLOAD
+        // MULTIPLE PROOFS UPLOAD WITH COMPRESSION
         function adminAddProof() {
             const files = document.getElementById('adminProofImage').files;
             if(files.length === 0) { 
@@ -394,24 +450,95 @@
             const total = files.length;
 
             for (let i = 0; i < files.length; i++) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    storeData.proofs.push(e.target.result);
+                compressImage(files[i], function(compressedData) {
+                    storeData.proofs.push(compressedData);
                     processed++;
                     
                     if(processed === total) {
                         saveAndRefresh();
                         alert(`${total} Proofs Added Successfully!`);
                         document.getElementById('adminProofImage').value = '';
+                        renderAdminLists();
                     }
-                }
-                reader.readAsDataURL(files[i]);
+                });
             }
         }
 
         function saveAndRefresh() {
-            localStorage.setItem('ashwinData', JSON.stringify(storeData));
-            renderStore(); 
+            try {
+                localStorage.setItem('ashwinData', JSON.stringify(storeData));
+                renderStore(); 
+                renderAdminLists();
+            } catch (error) {
+                alert("Bhai, browser ki memory full ho gayi hai. Kuch purani IDs delete karein.");
+            }
+        }
+
+        // --- ADMIN LISTS RENDERING (Manage IDs & Proofs) ---
+        function renderAdminLists() {
+            // Render Manage IDs
+            const idList = document.getElementById('manageIdList');
+            idList.innerHTML = '';
+            if(storeData.ids.length === 0) {
+                idList.innerHTML = '<p style="color:#94a3b8; text-align:center;">No IDs added yet.</p>';
+            } else {
+                storeData.ids.forEach((item, index) => {
+                    idList.innerHTML += `
+                        <div class="admin-item">
+                            <div class="admin-item-info">
+                                <img src="${item.image}" alt="">
+                                <div>
+                                    <h4>${item.title}</h4>
+                                    <p>ID: ${item.idName} | ₹${item.price}</p>
+                                </div>
+                            </div>
+                            <button class="btn-delete" onclick="deleteId('${item.id}')"><i class="fa-solid fa-trash"></i> Delete</button>
+                        </div>
+                    `;
+                });
+            }
+
+            // Render Manage Proofs
+            const proofList = document.getElementById('manageProofList');
+            proofList.innerHTML = '';
+            if(storeData.proofs.length === 0) {
+                proofList.innerHTML = '<p style="color:#94a3b8; text-align:center;">No proofs added yet.</p>';
+            } else {
+                storeData.proofs.forEach((img, index) => {
+                    proofList.innerHTML += `
+                        <div class="admin-item">
+                            <div class="admin-item-info">
+                                <img src="${img}" alt="Proof">
+                                <div><h4>Proof #${index + 1}</h4></div>
+                            </div>
+                            <button class="btn-delete" onclick="deleteProof(${index})"><i class="fa-solid fa-trash"></i> Delete</button>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        // DELETE FUNCTIONS
+        function deleteId(id) {
+            if(confirm("Kya aap is ID ko delete karna chahte hain?")) {
+                storeData.ids = storeData.ids.filter(item => item.id !== id);
+                saveAndRefresh();
+            }
+        }
+
+        function deleteProof(index) {
+            if(confirm("Kya aap is Proof ko delete karna chahte hain?")) {
+                storeData.proofs.splice(index, 1);
+                saveAndRefresh();
+            }
+        }
+
+        function clearAllData() {
+            if(confirm("WARNING: Sab data (IDs & Proofs) delete ho jayega. Kya aap sure hain?")) {
+                storeData = { ids: [], proofs: [] };
+                saveAndRefresh();
+                alert("All Data Cleared!");
+            }
         }
 
         // --- STORE CHECKOUT LOGIC ---
